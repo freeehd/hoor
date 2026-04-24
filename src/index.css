@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Work+Sans:wght@400;500;600&display=swap');
+
+@theme {
+  --color-surface: #fcf9f1;
+  --color-surface-dim: #dcdad2;
+  --color-surface-bright: #fcf9f1;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f6f3eb;
+  --color-surface-container: #f1eee6;
+  --color-surface-container-high: #ebe8e0;
+  --color-surface-container-highest: #e5e2db;
+  --color-on-surface: #1c1c17;
+  --color-on-surface-variant: #424843;
+  --color-inverse-surface: #31312b;
+  --color-inverse-on-surface: #f3f1e9;
+  --color-outline: #727972;
+  --color-outline-variant: #c2c8c0;
+  --color-surface-tint: #466550;
+  --color-primary: #163422;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #2d4b37;
+  --color-on-primary-container: #99baa1;
+  --color-inverse-primary: #adcfb4;
+  --color-secondary: #99461d;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #fe9565;
+  --color-on-secondary-container: #762c03;
+  --color-tertiary: #511f0a;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #6d341e;
+  --color-on-tertiary-container: #ee9e81;
+  
+  --font-serif: "Newsreader", serif;
+  --font-sans: "Work Sans", sans-serif;
+
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-sans antialiased selection:bg-secondary/20;
+    position: relative;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    right: 0; 
+    bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.5;
+  }
+}
+
+.sketched-divider {
+  height: 2px;
+  background: linear-gradient(90deg, rgba(114,121,114,0) 0%, rgba(114,121,114,0.3) 15%, rgba(114,121,114,0.3) 85%, rgba(114,121,114,0) 100%);
+  border-radius: 50%;
+}
